@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  In-game layout editor. Sits on top of the running game so controls are placed against the real
+  screen, not against a scaled preview inside an activity.
+  Layout rules learned from real-device testing:
+    * the canvas must cover the ENTIRE screen (cutout included), otherwise controls cannot be
+      placed on the screen edges where the game actually draws its buttons
+    * the toolbars are collapsed by default and only the small "工具" pill is shown, so the game
+      picture stays readable while placing controls
+    * toolbars are inset by the system bars, the canvas is not
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#33000000"
+    android:clickable="true"
+    android:focusable="true"
+    android:focusableInTouchMode="true">
+
+    <com.marcus.kmmapper.ui.EditorCanvasView
+        android:id="@+id/canvas"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_marginStart="6dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/bg_overlay_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="3dp">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="悬浮编辑"
+            android:textColor="#FFFFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:maxWidth="220dp"
+            android:text="未选中"
+            android:textColor="#FF35C08A"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btnDone"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:background="@drawable/bg_overlay_btn"
+            android:minWidth="0dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="完成"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFFFF"
+            android:textSize="12sp" />
+
+        <!-- Escape hatch: always visible, never dependent on the collapsible tool panel.
+             A full screen overlay swallows the system gestures, so this button is the only
+             guaranteed way out when the tool panel misbehaves. -->
+        <Button
+            android:id="@+id/btnExit"
+            android:layout_width="34dp"
+            android:layout_height="30dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_overlay_btn"
+            android:minWidth="0dp"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp"
+            android:text="×"
+            android:textAllCaps="false"
+            android:textColor="#FFFF6B6B"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/bg_overlay_bar"
+        android:orientation="vertical"
+        android:padding="3dp"
+        android:visibility="gone">
+
+        <!-- Drag this handle to move the whole panel away from the game buttons it hides. -->
+        <View
+            android:id="@+id/dragHandle"
+            android:layout_width="46dp"
+            android:layout_height="16dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_drag_handle" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnAddKey"
+                android:layout_width="0dp"
+                android:layout_height="28dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="+按键"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnAddStick"
+                android:layout_width="0dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="+摇杆"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnAddLook"
+                android:layout_width="0dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="+视角"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnAddMouse"
+                android:layout_width="0dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="+鼠标键"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnBind"
+                android:layout_width="0dp"
+                android:layout_height="28dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="绑定"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnMode"
+                android:layout_width="0dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="长按"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnDel"
+                android:layout_width="0dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="删除"
+                android:textAllCaps="false"
+                android:textColor="#FFFF6B6B"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnSave"
+                android:layout_width="0dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="保存"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnCollapse"
+                android:layout_width="0dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="0.9"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="收起"
+                android:textAllCaps="false"
+                android:textColor="#FFB9C2D4"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnExpand"
+        android:layout_width="wrap_content"
+        android:layout_height="34dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_overlay_btn"
+        android:minWidth="0dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:text="工具"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFFFF"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/tvHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="10dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_overlay_bar"
+        android:padding="5dp"
+        android:text="拖动移动 · 拖边缘缩放 · 点选后绑定 · 返回键退出"
+        android:textColor="#FF8A93A6"
+        android:textSize="10sp" />
+
+    <LinearLayout
+        android:id="@+id/bindPanel"
+        android:layout_width="280dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_overlay_bar"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="绑定方式"
+            android:textColor="#FFFFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/joyRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/btnJoyUp"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="上"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnJoyDown"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="下"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnJoyLeft"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="左"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnJoyRight"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="右"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnCapture"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_overlay_btn"
+            android:minWidth="0dp"
+            android:text="按键盘按键"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFFFF"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnMouseLeft"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="鼠标左"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnMouseRight"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="鼠标右"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnMouseMiddle"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_overlay_btn"
+                android:minWidth="0dp"
+                android:text="中键"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnBindCancel"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_overlay_btn"
+            android:minWidth="0dp"
+            android:text="取消"
+            android:textAllCaps="false"
+            android:textColor="#FFB9C2D4"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+</FrameLayout>

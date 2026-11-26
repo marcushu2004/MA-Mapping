@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KM Mapper</string>
+    <string name="editor_title">映射编辑器</string>
+    <string name="accessibility_label">KM Mapper 输入服务</string>
+    <string name="accessibility_desc">在没有 Shizuku 的设备上提供降级的手势注入能力，仅在你手动启用映射时工作。</string>
+
+    <string name="status_shizuku">Shizuku</string>
+    <string name="status_overlay">悬浮窗权限</string>
+    <string name="status_accessibility">无障碍服务</string>
+
+    <string name="hint_search">搜索应用</string>
+    <string name="tab_games">游戏</string>
+    <string name="tab_all">全部</string>
+    <string name="tab_profiles">已配置</string>
+
+    <string name="action_grant">去授权</string>
+    <string name="action_ready">已就绪</string>
+    <string name="action_start">启动映射</string>
+    <string name="action_stop">停止映射</string>
+    <string name="action_edit">编辑映射</string>
+    <string name="action_create">新建映射</string>
+    <string name="action_save">保存</string>
+    <string name="action_reset">恢复模板</string>
+    <string name="action_add_control">添加控件</string>
+
+    <string name="empty_apps">未找到应用</string>
+    <string name="no_games">当前没有识别到游戏，可切到「全部」标签选择任意应用</string>
+    <string name="mapping_running">映射运行中</string>
+    <string name="mapping_stopped">映射已停止</string>
+
+    <string name="editor_orientation_portrait">画布: 竖屏 9:16</string>
+    <string name="editor_orientation_landscape">画布: 横屏 16:9</string>
+</resources>

@@ -1,0 +1,29 @@
+# Gradle
+.gradle/
+build/
+app/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local machine configuration (SDK path, per machine)
+local.properties
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Build outputs / signing material
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+keystore.properties
+
+# OS noise
+.DS_Store
+Thumbs.db

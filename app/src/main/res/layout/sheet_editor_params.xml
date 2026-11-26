@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Parameter panel for the profile editor. Kept out of the editor screen so the canvas owns
+     the height budget, and opened on demand from the "灵敏度" button. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#FF0F141B"
+    android:paddingStart="16dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="手感参数"
+            android:textColor="#FFFFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvSensX"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="鼠标灵敏度 X: 1.6"
+            android:textColor="#FFB9C2D4"
+            android:textSize="12sp" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/sliderSensX"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stepSize="0.05"
+            android:value="1.6"
+            android:valueFrom="0.1"
+            android:valueTo="6.0" />
+
+        <TextView
+            android:id="@+id/tvSensY"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="鼠标灵敏度 Y: 1.6"
+            android:textColor="#FFB9C2D4"
+            android:textSize="12sp" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/sliderSensY"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stepSize="0.05"
+            android:value="1.6"
+            android:valueFrom="0.1"
+            android:valueTo="6.0" />
+
+        <TextView
+            android:id="@+id/tvAccel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="加速强度: 0.12"
+            android:textColor="#FFB9C2D4"
+            android:textSize="12sp" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/sliderAccel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stepSize="0.02"
+            android:value="0.12"
+            android:valueFrom="0.0"
+            android:valueTo="1.0" />
+
+        <TextView
+            android:id="@+id/tvThreshold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="视角回正阈值: 85%"
+            android:textColor="#FFB9C2D4"
+            android:textSize="12sp" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/sliderThreshold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stepSize="0.05"
+            android:value="0.85"
+            android:valueFrom="0.3"
+            android:valueTo="1.0" />
+
+        <TextView
+            android:id="@+id/tvFps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="映射帧率: 120 Hz"
+            android:textColor="#FFB9C2D4"
+            android:textSize="12sp" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/sliderFps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stepSize="10"
+            android:value="120"
+            android:valueFrom="60"
+            android:valueTo="240" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/swEightWay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="摇杆八方向吸附"
+            android:textColor="#FFB9C2D4"
+            android:textSize="12sp" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/swInvertY"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="反转鼠标 Y 轴"
+            android:textColor="#FFB9C2D4"
+            android:textSize="12sp" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/swWarp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="视角越界自动回正"
+            android:textColor="#FFB9C2D4"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
