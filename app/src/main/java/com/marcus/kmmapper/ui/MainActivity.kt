@@ -98,6 +98,16 @@ class MainActivity : AppCompatActivity(), Shizuku.OnRequestPermissionResultListe
     }
 
     /**
+     * Debug entry points must also work when the activity is already alive, otherwise
+     * `am start ... --es debug_open_editor <pkg>` is swallowed by the top-most instance.
+     */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleDebugStart()
+    }
+
+    /**
      * Debug builds only: lets adb start a session without hunting the list item on screen
      * (`am start -n com.marcus.kmmapper/.ui.MainActivity --es debug_start_package <pkg>`).
      */
